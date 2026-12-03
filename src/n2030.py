@@ -1,5 +1,4 @@
 from abc import ABC, abstractmethod
-from collections import Counter
 from typing import override
 
 
