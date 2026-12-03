@@ -13,8 +13,8 @@ class SolutionA(Solution):
     def remove_stars(self, s: str) -> str:
         a = []
         for x in s:
-            if x == '*':
+            if x == "*":
                 a.pop()
             else:
                 a.append(x)
-        return ''.join(a)
+        return "".join(a)

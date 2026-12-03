@@ -13,20 +13,20 @@ class SolutionA(Solution):
     def is_valid(self, s: str) -> bool:
         stk = []
         for c in s:
-            if c in '([{':
+            if c in "([{":
                 stk.append(c)
-            elif c == ')':
-                if stk and stk[-1] == '(':
+            elif c == ")":
+                if stk and stk[-1] == "(":
                     stk.pop()
                 else:
                     return False
-            elif c == ']':
-                if stk and stk[-1] == '[':
+            elif c == "]":
+                if stk and stk[-1] == "[":
                     stk.pop()
                 else:
                     return False
-            elif c == '}':
-                if stk and stk[-1] == '{':
+            elif c == "}":
+                if stk and stk[-1] == "{":
                     stk.pop()
                 else:
                     return False

@@ -23,4 +23,4 @@ class SolutionA(Solution):
                 en.remove(y)
             st.append(x)
             en.add(x)
-        return ''.join(st)
+        return "".join(st)

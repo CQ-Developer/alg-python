@@ -12,11 +12,11 @@ class SolutionA(Solution):
     @override
     def simplify_path(self, path: str) -> str:
         stk = []
-        for p in path.split('/'):
-            if p == '' or p == '.':
+        for p in path.split("/"):
+            if p == "" or p == ".":
                 continue
-            if p != '..':
+            if p != "..":
                 stk.append(p)
             elif stk:
                 stk.pop()
-        return '/' + '/'.join(stk)
+        return "/" + "/".join(stk)

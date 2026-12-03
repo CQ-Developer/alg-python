@@ -29,7 +29,7 @@ class SolutionA(Solution):
         s = 0
         for row in matrix:
             for j, x in enumerate(row):
-                if x == '1':
+                if x == "1":
                     h[j] += 1
                 else:
                     h[j] = 0
@@ -45,7 +45,7 @@ class SolutionB(Solution):
         f = [[0 for _ in range(n + 1)] for _ in range(m + 1)]
         for i, row in enumerate(matrix):
             for j, x in enumerate(row):
-                if x == '1':
+                if x == "1":
                     f[i + 1][j + 1] = min(f[i][j], f[i + 1][j], f[i][j + 1]) + 1
                     s = max(s, f[i + 1][j + 1])
         return s * s
@@ -60,7 +60,7 @@ class SolutionC(Solution):
         for row in matrix:
             p = 0
             for j, x in enumerate(row):
-                if x == '1':
+                if x == "1":
                     t = f[j + 1]
                     f[j + 1] = min(p, f[j], f[j + 1]) + 1
                     s = max(s, f[j + 1])

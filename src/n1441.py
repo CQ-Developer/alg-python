@@ -15,8 +15,8 @@ class SolutionA(Solution):
         seq = []
         for x in target:
             while p < x - 1:
-                seq += ['Push', 'Pop']
+                seq += ["Push", "Pop"]
                 p += 1
-            seq.append('Push')
+            seq.append("Push")
             p = x
         return seq

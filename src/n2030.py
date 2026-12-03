@@ -30,4 +30,4 @@ class SolutionA(Solution):
                     en += 1
             if x == letter:
                 cnt -= 1
-        return ''.join(st)
+        return "".join(st)

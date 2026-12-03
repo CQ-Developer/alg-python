@@ -12,7 +12,7 @@ class Solution(ABC):
 class SolutionA(Solution):
     @override
     def longest_balanced(self, s: str) -> int:
-        total_0 = s.count('0')
+        total_0 = s.count("0")
         total_1 = len(s) - total_0
 
         pos = defaultdict(list[int])
@@ -21,7 +21,7 @@ class SolutionA(Solution):
         ans = pre = 0
 
         for i, c in enumerate(s):
-            pre += 1 if c == '1' else -1
+            pre += 1 if c == "1" else -1
             if len(pos[pre]) < 2:
                 pos[pre].append(i)
 

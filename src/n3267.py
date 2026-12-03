@@ -24,13 +24,13 @@ class SolutionA(Solution):
                     if s[i] == s[j]:
                         continue
                     s[i], s[j] = s[j], s[i]
-                    p.add(int(''.join(s)))
+                    p.add(int("".join(s)))
                     for k in range(i + 1, n):
                         for l in range(k + 1, n):
                             if s[k] == s[l]:
                                 continue
                             s[k], s[l] = s[l], s[k]
-                            p.add(int(''.join(s)))
+                            p.add(int("".join(s)))
                             s[k], s[l] = s[l], s[k]
                     s[i], s[j] = s[j], s[i]
             res += sum(cnt[k] for k in p)

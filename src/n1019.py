@@ -3,7 +3,7 @@ from typing import override
 
 
 class ListNode:
-    def __init__(self, val=0, next: 'ListNode|None' = None):
+    def __init__(self, val=0, next: "ListNode|None" = None):
         self.val = val
         self.next = next
 

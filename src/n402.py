@@ -19,4 +19,4 @@ class SolutionA(Solution):
             stk.append(s)
         if k:
             stk = stk[:-k]
-        return ''.join(stk).lstrip('0') or '0'
+        return "".join(stk).lstrip("0") or "0"

@@ -13,11 +13,11 @@ class SolutionA(Solution):
     def cal_points(self, operations: list[str]) -> int:
         a = []
         for o in operations:
-            if o == 'C':
+            if o == "C":
                 a.pop()
-            elif o == 'D':
+            elif o == "D":
                 a.append(a[-1] * 2)
-            elif o == '+':
+            elif o == "+":
                 a.append(a[-2] + a[-1])
             else:
                 a.append(int(o))
@@ -30,13 +30,13 @@ class SolutionB(Solution):
         i = 0
         a = [0] * len(operations)
         for s in operations:
-            if s == 'C':
+            if s == "C":
                 a[i - 1] = 0
                 i -= 1
-            elif s == 'D':
+            elif s == "D":
                 a[i] = a[i - 1] * 2
                 i += 1
-            elif s == '+':
+            elif s == "+":
                 a[i] = a[i - 1] + a[i - 2]
                 i += 1
             else:

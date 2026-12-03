@@ -29,7 +29,7 @@ class SolutionA(Solution):
         mx = 0
         for row in matrix:
             for i, x in enumerate(row):
-                if x == '1':
+                if x == "1":
                     heights[i] += 1
                 else:
                     heights[i] = 0

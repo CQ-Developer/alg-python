@@ -17,7 +17,7 @@ class Frac:
         self.x = x
         self.y = y
 
-    def __lt__(self, other: 'Frac') -> bool:
+    def __lt__(self, other: "Frac") -> bool:
         return self.x * other.y < other.x * self.y
 
 

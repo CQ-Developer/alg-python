@@ -35,7 +35,7 @@ class SolutionA(Solution):
                     cnt = pi[cnt - 1]
             return ans
 
-        p1, p2, p3 = p.split('*')
+        p1, p2, p3 = p.split("*")
         n1, n2, n3 = len(p1), len(p2), len(p3)
         pos1, pos2, pos3 = kmp(p1, n1), kmp(p2, n2), kmp(p3, n3)
         m1, m3 = len(pos1), len(pos3)

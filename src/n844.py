@@ -11,14 +11,14 @@ class Solution(ABC):
 class SolutionA(Solution):
     @override
     def backspace_compare(self, s: str, t: str) -> bool:
-        a = b = ''
+        a = b = ""
         for c in s:
-            if c == '#':
+            if c == "#":
                 a = a[:-1]
             else:
                 a += c
         for c in t:
-            if c == '#':
+            if c == "#":
                 b = b[:-1]
             else:
                 b += c
@@ -32,7 +32,7 @@ class SolutionB(Solution):
         i, j = len(s) - 1, len(t) - 1
         while i >= 0 or j >= 0:
             while i >= 0:
-                if s[i] == '#':
+                if s[i] == "#":
                     sk1 += 1
                     i -= 1
                 elif sk1 > 0:
@@ -41,7 +41,7 @@ class SolutionB(Solution):
                 else:
                     break
             while j >= 0:
-                if t[j] == '#':
+                if t[j] == "#":
                     sk2 += 1
                     j -= 1
                 elif sk2 > 0:
