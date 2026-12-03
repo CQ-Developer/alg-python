@@ -1,5 +1,5 @@
-FROM archlinux
-RUN echo "Server = https://mirrors.tuna.tsinghua.edu.cn/archlinux/\$repo/os/\$arch" > /etc/pacman.d/mirrorlist \
+FROM archlinux:latest
+RUN echo "Server = https://mirrors.aliyun.com/archlinux/\$repo/os/\$arch" > /etc/pacman.d/mirrorlist \
  && pacman -Syyu --noconfirm \
  && pacman -S --noconfirm --needed git curl zip unzip sudo fd ripgrep \
  && groupadd -g 1000 chen \
