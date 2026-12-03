@@ -1,0 +1,16 @@
+
+    ARG _DEV_CONTAINERS_BASE_IMAGE=scratch
+FROM archlinux AS dev_container_auto_added_stage_label
+RUN echo "Server = https://mirrors.aliyun.com/archlinux/\$repo/os/\$arch" > /etc/pacman.d/mirrorlist \
+ && pacman -Syyu --noconfirm \
+ && pacman -S --noconfirm --needed git curl zip unzip sudo fd ripgrep \
+ && groupadd -g 1000 chen \
+ && useradd -m -u 1000 -g 1000 -G wheel -s /bin/bash chen \
+ && echo "chen:123" | chpasswd \
+ && echo "%wheel ALL=(ALL:ALL) ALL" >> /etc/sudoers
+USER chen
+
+FROM $_DEV_CONTAINERS_BASE_IMAGE AS dev_containers_target_stage
+LABEL devcontainer.metadata="[ \
+{\"customizations\":{\"vscode\":{\"extensions\":[\"ms-python.python\",\"charliermarsh.ruff\",\"tamasfe.even-better-toml\"]}},\"remoteUser\":\"chen\",\"remoteEnv\":{\"TZ\":\"Asia/Shanghai\",\"Lang\":\"C.UTF-8\"}} \
+]"

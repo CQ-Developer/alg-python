@@ -1,4 +1,4 @@
-FROM archlinux:latest
+FROM archlinux
 RUN echo "Server = https://mirrors.aliyun.com/archlinux/\$repo/os/\$arch" > /etc/pacman.d/mirrorlist \
  && pacman -Syyu --noconfirm \
  && pacman -S --noconfirm --needed git curl zip unzip sudo fd ripgrep \
