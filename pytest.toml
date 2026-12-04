@@ -1,4 +1,4 @@
 [pytest]
-addopts = ["-v", "-s"]
-testpaths = ["tests"]
+addopts = ["-v", "-s", "--import-mode=importlib"]
+testpaths = ["src"]
 pythonpath = ["."]

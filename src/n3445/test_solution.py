@@ -1,0 +1,30 @@
+import copy
+import json
+from pathlib import Path
+from typing import TypedDict
+
+import pytest
+
+from .solution import Solution, SolutionA
+
+
+class Case(TypedDict):
+    s: str
+    k: int
+    expected: int
+
+
+def _load_test_cases() -> list[Case]:
+    case_file = Path(__file__).parent / "cases.json"
+    return json.loads(case_file.read_text(encoding="utf-8"))
+
+
+@pytest.fixture(params=[SolutionA])
+def solution(request: pytest.FixtureRequest) -> Solution:
+    return request.param()
+
+
+@pytest.mark.parametrize("case", _load_test_cases())
+def test_max_difference(solution: Solution, case: Case):
+    case = copy.deepcopy(case)
+    assert solution.max_difference(case["s"], case["k"]) == case["expected"]

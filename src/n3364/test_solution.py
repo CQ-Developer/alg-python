@@ -1,0 +1,31 @@
+import copy
+import json
+from pathlib import Path
+from typing import TypedDict
+
+import pytest
+
+from .solution import Solution, SolutionA, SolutionB
+
+
+class Case(TypedDict):
+    nums: list[int]
+    l: int
+    r: int
+    expected: int
+
+
+def _load_test_cases() -> list[Case]:
+    case_file = Path(__file__).parent / "cases.json"
+    return json.loads(case_file.read_text(encoding="utf-8"))
+
+
+@pytest.fixture(params=[SolutionA, SolutionB])
+def solution(request: pytest.FixtureRequest) -> Solution:
+    return request.param()
+
+
+@pytest.mark.parametrize("case", _load_test_cases())
+def test_minimum_sum_subarray(solution: Solution, case: Case):
+    case = copy.deepcopy(case)
+    assert solution.minimum_sum_subarray(case["nums"], case["l"], case["r"]) == case["expected"]
