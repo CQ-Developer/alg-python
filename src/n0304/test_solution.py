@@ -15,9 +15,10 @@ class Case(TypedDict):
     expected: list[int]
 
 
-def _load_test_cases() -> list[Case]:
-    case_file = Path(__file__).parent / "cases.json"
-    return json.loads(case_file.read_text(encoding="utf-8"))
+def _load_cases() -> list[Case]:
+    p = Path(__file__).parent / "cases.jsonl"
+    with p.open("r", encoding="utf-8") as f:
+        return [json.loads(x) for x in f]
 
 
 @pytest.fixture(params=[NumMatrixA, NumMatrixB])
@@ -25,7 +26,7 @@ def num_matrix_cls(request: pytest.FixtureRequest) -> type[NumMatrix]:
     return request.param
 
 
-@pytest.mark.parametrize("case", _load_test_cases())
+@pytest.mark.parametrize("case", _load_cases())
 def test_sum_region(num_matrix_cls: type[NumMatrix], case: Case):
     case = copy.deepcopy(case)
     num_matrix = num_matrix_cls(*case["init"])

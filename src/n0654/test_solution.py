@@ -13,9 +13,10 @@ class Case(TypedDict):
     expected: list[int | None]
 
 
-def _load_test_cases() -> list[Case]:
-    case_file = Path(__file__).parent / "cases.json"
-    return json.loads(case_file.read_text(encoding="utf-8"))
+def _load_cases() -> list[Case]:
+    p = Path(__file__).parent / "cases.jsonl"
+    with p.open("r", encoding="utf-8") as f:
+        return [json.loads(x) for x in f]
 
 
 def _tree_to_list(root: TreeNode | None) -> list[int | None]:
@@ -46,7 +47,7 @@ def solution(request: pytest.FixtureRequest) -> Solution:
     return request.param()
 
 
-@pytest.mark.parametrize("case", _load_test_cases())
+@pytest.mark.parametrize("case", _load_cases())
 def test_construct_maximum_binary_tree(solution: Solution, case: Case):
     case = copy.deepcopy(case)
     result = solution.construct_maximum_binary_tree(case["nums"])

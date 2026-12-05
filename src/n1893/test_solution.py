@@ -15,8 +15,9 @@ class Case(TypedDict):
 
 
 def _load_cases() -> list[Case]:
-    case_file = Path(__file__).parent / "cases.json"
-    return json.loads(case_file.read_text("utf-8"))
+    p = Path(__file__).parent / "cases.jsonl"
+    with p.open("r", encoding="utf-8") as f:
+        return [json.loads(x) for x in f]
 
 
 @pytest.fixture(params=[SolutionA, SolutionB])

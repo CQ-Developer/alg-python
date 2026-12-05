@@ -15,9 +15,10 @@ class Case(TypedDict):
     expected: list[int | None]
 
 
-def _load_test_cases() -> list[Case]:
-    case_file = Path(__file__).parent / "cases.json"
-    return json.loads(case_file.read_text(encoding="utf-8"))
+def _load_cases() -> list[Case]:
+    p = Path(__file__).parent / "cases.jsonl"
+    with p.open("r", encoding="utf-8") as f:
+        return [json.loads(x) for x in f]
 
 
 @pytest.fixture(params=[ExamTrackerA])
@@ -25,7 +26,7 @@ def exam_tracker_cls(request: pytest.FixtureRequest) -> type[ExamTracker]:
     return request.param
 
 
-@pytest.mark.parametrize("case", _load_test_cases())
+@pytest.mark.parametrize("case", _load_cases())
 def test_exam_tracker(exam_tracker_cls: type[ExamTracker], case: Case):
     case = copy.deepcopy(case)
     exam_tracker = exam_tracker_cls(*case["init"])
